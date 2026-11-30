@@ -58,3 +58,44 @@ test("detectLang picks tr for tr-TR and en for en", () => {
   assert.equal(loadI18n({ languages: ["tr-TR"], saved: null }).i18n.lang, "tr");
   assert.equal(loadI18n({ languages: ["en"], saved: null }).i18n.lang, "en");
 });
+
+test("tr data loader translates anatomy, labels and bilingual search names", async () => {
+  const PUBLIC = new URL("../../public/", import.meta.url);
+  globalThis.window = globalThis;
+  globalThis.location = { search: "?lang=tr" };
+  globalThis.localStorage = { getItem: () => null, setItem() {} };
+  globalThis.document = { documentElement: {}, addEventListener() {} };
+  Object.defineProperty(globalThis, "navigator",
+    { value: { languages: ["tr-TR"] }, configurable: true });
+  for (const src of SRC) vm.runInThisContext(src);
+  globalThis.fetch = async (url) => {
+    try {
+      return new Response(readFileSync(new URL(url, PUBLIC)), { status: 200 });
+    } catch {
+      return new Response("", { status: 404, statusText: "Not Found" });
+    }
+  };
+  const origErr = console.error;
+  console.error = () => {};
+  try {
+    const { loadBrainData, loadSearchNames } = await import(new URL("js/data.js", PUBLIC));
+    const data = await loadBrainData("data", null, { shapes: false });
+    const hip = data.structures.find((s) => s.id === "hippocampus_R");
+    const thal = data.structures.find((s) => s.id === "thalamus_R");
+    assert.equal(hip.base_name, "Hipokampus");
+    assert.equal(thal.base_name, "Talamus");
+    assert.equal(data.meta.groupLabels.lobe, "Loblar");
+    assert.equal(data.meta.drugCategoryLabels.adhd_nonstimulant, "Uyarıcı olmayan (DEHB)");
+    assert.equal(data.meta.receptorFamilyLabels.dopaminergic, "Dopaminerjik");
+    assert.equal(data.meta.drugEffectLabels.boost, "Artırır");
+    assert.equal(globalThis.__I18N__.pick("Akathisia"), "Akatizi");
+
+    const other = await loadSearchNames("data");
+    assert.equal(other("Hipokampus"), "Hippocampus");
+    assert.equal(other("Hippocampus"), "Hipokampus");
+    assert.equal(other("Metilfenidat (D,L)"), "Methylphenidate (D,L)");
+    assert.equal(other("Methylphenidate (D,L)"), "Metilfenidat (D,L)");
+  } finally {
+    console.error = origErr;
+  }
+});
