@@ -8,25 +8,25 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 // The string tables load first, as in index.html: i18n.js reads them off a global.
-const SRC = ["i18n/en.js", "i18n/fr.js", "i18n.js"]
+const SRC = ["i18n/en.js", "i18n/fr.js", "i18n/tr.js", "i18n.js"]
   .map((f) => readFileSync(new URL(`../../public/js/${f}`, import.meta.url), "utf8"));
 
-function loadI18n() {
+function loadI18n({ languages = ["en"], saved = "en" } = {}) {
   const window = { location: { search: "" } };
   const ctx = {
     window,
     URLSearchParams,
-    localStorage: { getItem: () => "en", setItem() {} },
-    navigator: { languages: ["en"] },
+    localStorage: { getItem: () => saved, setItem() {} },
+    navigator: { languages },
     document: { documentElement: {}, addEventListener() {} },
   };
   vm.createContext(ctx);
   for (const src of SRC) vm.runInContext(src, ctx);
-  return window.__I18N__;
+  return { i18n: window.__I18N__, messages: window.__I18N_MESSAGES__ };
 }
 
 test("tHtml escapes interpolated values, t leaves them raw", () => {
-  const { t, tHtml } = loadI18n();
+  const { i18n: { t, tHtml } } = loadI18n();
   const evil = '<img src=x onerror="alert(1)">&';
   assert.equal(t("tour.step", { n: evil, total: 2 }).includes(evil), true);
   const safe = tHtml("tour.step", { n: evil, total: 2 });
@@ -35,7 +35,26 @@ test("tHtml escapes interpolated values, t leaves them raw", () => {
 });
 
 test("tHtml keeps the catalogue entry's own markup and equals t without vars", () => {
-  const { t, tHtml } = loadI18n();
+  const { i18n: { t, tHtml } } = loadI18n();
   assert.equal(tHtml("tour.welcome.body"), t("tour.welcome.body"));
   assert.equal(tHtml("no.such.key"), "no.such.key");
+});
+
+test("tr message table matches every key and placeholder in en", () => {
+  const { messages: { en, tr } } = loadI18n();
+  const enKeys = Object.keys(en);
+  const trKeys = Object.keys(tr);
+  assert.deepEqual(enKeys.filter((k) => !(k in tr)), []);
+  assert.deepEqual(trKeys.filter((k) => !(k in en)), []);
+  const ph = /\{([a-zA-Z0-9_]+)\}/g;
+  const getPh = (s) => [...new Set([...s.matchAll(ph)].map((m) => m[1]))].sort();
+  for (const k of enKeys) {
+    const want = getPh(en[k]).filter((p) => !(k.startsWith("time.") && p === "s"));
+    assert.deepEqual(getPh(tr[k]), want, `placeholder mismatch for ${k}`);
+  }
+});
+
+test("detectLang picks tr for tr-TR and en for en", () => {
+  assert.equal(loadI18n({ languages: ["tr-TR"], saved: null }).i18n.lang, "tr");
+  assert.equal(loadI18n({ languages: ["en"], saved: null }).i18n.lang, "en");
 });

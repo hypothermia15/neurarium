@@ -64,13 +64,14 @@ export function derivedUrl(dataDir, name) {
  * @returns {Promise<(name:string)=>string|undefined>}
  */
 export async function loadSearchNames(dataDir = "data") {
-  let enFr = {};
+  const file = window.__I18N__?.lang === "tr" ? "search_names.tr.json" : "search_names.fr.json";
+  let enAlt = {};
   try {
-    enFr = await (await fetchOrThrow(`${dataDir}/search_names.fr.json`)).json();
+    enAlt = await (await fetchOrThrow(`${dataDir}/${file}`)).json();
   } catch (e) {
     console.error("Could not load the bilingual search names.", e);
   }
-  const both = new Map(Object.entries(enFr));
-  for (const [en, fr] of Object.entries(enFr)) if (!both.has(fr)) both.set(fr, en);
+  const both = new Map(Object.entries(enAlt));
+  for (const [en, alt] of Object.entries(enAlt)) if (!both.has(alt)) both.set(alt, en);
   return (name) => both.get(name);
 }

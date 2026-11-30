@@ -46,7 +46,7 @@
         "operatingSystem": "Any (web browser)",
         "browserRequirements": "Requires JavaScript and WebGL",
         "image": "https://neurarium.olicorne.org/og-image.png",
-        "inLanguage": ["en", "fr"],
+        "inLanguage": ["tr", "en", "fr"],
         "isAccessibleForFree": true,
         "author": { "@type": "Person", "name": "Olivier Cornelis", "url": "https://olicorne.org/" }
       }
@@ -93,6 +93,7 @@
          per-language string tables load first (it reads them off a global). -->
     <script src="js/i18n/en.js"></script>
     <script src="js/i18n/fr.js"></script>
+    <script src="js/i18n/tr.js"></script>
     <script src="js/i18n.js"></script>
 
     <!-- App version (single source). Read by js/main.js (which fills every
@@ -289,6 +290,7 @@
              hides when a section opens). Buttons carry data-lang; js/i18n.js
              marks the active one and reloads on switch. -->
         <div id="lang-switch" class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="fr">FR</button>
         </div>

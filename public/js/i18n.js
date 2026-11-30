@@ -1,16 +1,17 @@
-// Lightweight, no-build internationalization (en / fr).
+// Lightweight, no-build internationalization (tr / en / fr).
 //
 // This is a CLASSIC script (like app-config.js / version.js), loaded early so
 // every later script - the ES module viewer (js/main.js) AND the classic banner
 // script (js/error-banner.js) - can read `window.__I18N__`.
 //
-// It owns ONE message catalogue (the single source of every UI string, in both
-// languages; each language's table lives in js/i18n/<lang>.js, loaded just before
-// this script) plus the language choice. The translatable *data* strings (region
-// names, pathway labels, ...) are NOT here: the data file holds them in English
-// and js/data.js resolves each through the French side table using the language
-// picked here (see `pick`). Because js/data.js resolves at load time, switching the
-// language reloads the page (setLang) rather than re-rendering the scene live.
+// It owns ONE message catalogue (the single source of every UI string, in all
+// supported languages; each language's table lives in js/i18n/<lang>.js, loaded
+// just before this script) plus the language choice. The translatable *data*
+// strings (region names, pathway labels, ...) are NOT here: the data file holds
+// them in English and js/data.js resolves each through a side table using the
+// language picked here (see `pick`). Because js/data.js resolves at load time,
+// switching the language reloads the page (setLang) rather than re-rendering
+// the scene live.
 //
 // Static markup in index.html carries `data-i18n` / `data-i18n-html` /
 // `data-i18n-attr` hooks and is filled from this catalogue at DOMContentLoaded,
@@ -19,11 +20,11 @@
   "use strict";
 
   var STORAGE_KEY = "neurarium:lang";
-  var SUPPORTED = ["en", "fr"];
+  var SUPPORTED = ["tr", "en", "fr"];
 
   // Pick the language: a ?lang= query param wins (and is persisted, so a deep
   // link sets the default); otherwise a saved choice; otherwise the browser
-  // locale (any fr* => French); otherwise English.
+  // locale (tr* => Turkish, fr* => French, en* => English); otherwise Turkish.
   function detectLang() {
     try {
       var q = new URLSearchParams(window.location.search).get("lang");
@@ -40,11 +41,14 @@
     } catch (e) { /* private mode / disabled storage: fall through */ }
     var locales = (navigator.languages && navigator.languages.length)
       ? navigator.languages
-      : [navigator.language || navigator.userLanguage || "en"];
+      : [navigator.language || navigator.userLanguage || "tr"];
     for (var i = 0; i < locales.length; i++) {
-      if (/^fr\b/i.test(String(locales[i]))) return "fr";
+      var loc = String(locales[i]);
+      if (/^tr\b/i.test(loc)) return "tr";
+      if (/^fr\b/i.test(loc)) return "fr";
+      if (/^en\b/i.test(loc)) return "en";
     }
-    return "en";
+    return "tr";
   }
 
   // The per-language string tables, each its own classic script loaded just before
@@ -85,23 +89,21 @@
     return format(key, vars, escapeHtml);
   }
 
-  // The data-translation side table (English string -> French), loaded from
-  // data/translations.fr.json by js/data.js, but ONLY in French (English users
-  // never fetch it). The emitted data is English-only, so an English data string
-  // is looked up here to get its French. Empty until setDataTranslations runs.
-  var DATA_FR = {};
+  // The data-translation side table (English string -> active non-English
+  // language), loaded from data/translations.<lang>.json by js/data.js, but ONLY
+  // when lang !== "en". Empty until setDataTranslations runs.
+  var DATA_TRANS = {};
   function setDataTranslations(obj) {
-    DATA_FR = (obj && typeof obj === "object") ? obj : {};
+    DATA_TRANS = (obj && typeof obj === "object") ? obj : {};
   }
 
   // Resolve a translatable *data* field. The emitted data is English-only, so a
-  // plain string is the English datum: in French, return its side-table
-  // translation (falling back to the English string when the table lacks it, e.g.
-  // an identical en==fr pair we deliberately did not store). Anything else (null,
-  // a number) passes through. Used by js/data.js and the viewer.
+  // plain string is the English datum: when lang !== "en", return its side-table
+  // translation (falling back to the English string when the table lacks it).
+  // Anything else (null, a number) passes through. Used by js/data.js and the viewer.
   function pick(field) {
     if (typeof field === "string") {
-      return (lang === "fr" && DATA_FR[field] != null) ? DATA_FR[field] : field;
+      return (lang !== "en" && DATA_TRANS[field] != null) ? DATA_TRANS[field] : field;
     }
     return field;
   }

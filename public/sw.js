@@ -28,7 +28,7 @@
  *
  * Bump CACHE when the caching logic itself changes; activate() prunes older caches.
  */
-const CACHE = "neurarium-v10";
+const CACHE = "neurarium-v11";
 
 // Minimal app shell precached on install so a first offline launch has a page +
 // icons even before anything else was visited. The stylesheets ride with it, since a
@@ -46,6 +46,7 @@ const SHELL = [
   // The UI string tables + runtime: a shell without them renders bare keys.
   "js/i18n/en.js",
   "js/i18n/fr.js",
+  "js/i18n/tr.js",
   "js/i18n.js",
   "css/tokens.css",
   "css/base.css",

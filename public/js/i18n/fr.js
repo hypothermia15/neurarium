@@ -6,6 +6,7 @@ window.__I18N_MESSAGES__ = window.__I18N_MESSAGES__ || {};
 window.__I18N_MESSAGES__.fr = {
   "lang.en": "EN",
   "lang.fr": "FR",
+  "lang.tr": "TR",
   "lang.switchTo": "Changer de langue",
 
   "panel.controls": "Contrôles 3D",

@@ -173,7 +173,9 @@ export function resolveDrugs({ drugs, receptors, byId, allIds, metaRecord, v },
     // name + primary. All brand names also feed search. See docs/DRUGS.md "Drugs".
     const brandRank = window.__I18N__.lang === "fr"
       ? { fr: 0, eu: 1, na: 2 }
-      : { na: 0, eu: 1, fr: 2 };
+      : window.__I18N__.lang === "tr"
+        ? { eu: 0, na: 1, fr: 2 }
+        : { na: 0, eu: 1, fr: 2 };
     const brandSeen = new Set();
     // Formulation brands join after the molecule's own (tagged with their `release`),
     // so search and the primary brand see every name while the panel's Brands row can

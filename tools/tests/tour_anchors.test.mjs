@@ -199,14 +199,14 @@ test("every selector a tour step uses resolves to something the app has", () => 
   assert.deepEqual(problems, [], problems.join("\n"));
 });
 
-test("every i18n key the tour names exists in both catalogues", () => {
+test("every i18n key the tour names exists in all catalogues", () => {
   const ctx = { window: {} };
   vm.createContext(ctx);
-  for (const f of ["js/i18n/en.js", "js/i18n/fr.js"]) vm.runInContext(read(f), ctx);
+  for (const f of ["js/i18n/en.js", "js/i18n/fr.js", "js/i18n/tr.js"]) vm.runInContext(read(f), ctx);
   const tables = ctx.window.__I18N_MESSAGES__;
   assert.ok(usedKeys.size > 10, `only ${usedKeys.size} keys recorded`);
   const missing = [];
-  for (const k of usedKeys) for (const lang of ["en", "fr"]) {
+  for (const k of usedKeys) for (const lang of ["en", "fr", "tr"]) {
     if (!(k in tables[lang])) missing.push(`${k} (${lang})`);
   }
   assert.deepEqual(missing, [], `tour i18n keys missing: ${missing.join(", ")}`);

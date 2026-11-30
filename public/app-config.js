@@ -29,5 +29,5 @@ window.__APP_CONFIG__ = {
   dnt: '',
   dev: '',
   startedAt: '',
-  sourceUrl: 'https://neurarium.olicorne.org',
+  sourceUrl: 'https://github.com/hypothermia15/neurarium',
 };

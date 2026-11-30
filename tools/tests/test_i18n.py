@@ -34,6 +34,7 @@ class CatalogueParityTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.en, cls.fr = catalogues()
+        cls.tr = dict(entries("tr"))
 
     def test_both_catalogues_were_actually_found(self):
         # A guard on the guard: if the regex ever stops matching, every assertion
@@ -43,25 +44,34 @@ class CatalogueParityTest(unittest.TestCase):
     def test_no_key_is_written_twice_in_one_table(self):
         # A JS object literal keeps the last of two equal keys without a word, so a
         # duplicate silently shadows the string someone is editing.
-        for lang in ("en", "fr"):
+        for lang in ("en", "fr", "tr"):
             keys = [k for k, _ in entries(lang)]
             self.assertEqual(sorted({k for k in keys if keys.count(k) > 1}), [], lang)
 
     def test_no_key_is_missing_its_translation(self):
         self.assertEqual(sorted(set(self.en) - set(self.fr)), [],
                          "these render in English on the French site")
+        self.assertEqual(sorted(set(self.en) - set(self.tr)), [],
+                         "these render in English on the Turkish site")
 
     def test_no_translation_is_left_over(self):
         self.assertEqual(sorted(set(self.fr) - set(self.en)), [],
                          "these translate a key the UI no longer asks for")
+        self.assertEqual(sorted(set(self.tr) - set(self.en)), [],
+                         "these translate a key the UI no longer asks for (tr)")
 
     def test_a_translation_fills_the_same_placeholders(self):
         bad = []
         for key, text in self.en.items():
             want = set(PLACEHOLDER.findall(text))
-            got = set(PLACEHOLDER.findall(self.fr.get(key, "")))
-            if want != got:
-                bad.append((key, sorted(want), sorted(got)))
+            got_fr = set(PLACEHOLDER.findall(self.fr.get(key, "")))
+            if want != got_fr:
+                bad.append(("fr", key, sorted(want), sorted(got_fr)))
+            # Turkish does not append "-s" for plurals on time.minutes/hours/days.
+            want_tr = want - ({"s"} if key.startswith("time.") else set())
+            got_tr = set(PLACEHOLDER.findall(self.tr.get(key, "")))
+            if want_tr != got_tr:
+                bad.append(("tr", key, sorted(want_tr), sorted(got_tr)))
         self.assertEqual(bad, [], "a dropped placeholder prints as literal braces, an "
                                   "added one never gets filled")
 
