@@ -2,12 +2,12 @@
    A dimmed page with a cut-out ring around the highlighted control (or an
    un-dimmed caption over a live brain demo) plus a Back/Next/Skip bubble.
    Sits above every panel (5), banner (50) and modal (60/80). */
-#tour-root { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
-#tour-root[hidden] { display: none; }
+.tour-root { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
+.tour-root[hidden] { display: none; }
 /* On a step change the ring + bubble are placed instantly (no sweep across
    the very control the user must tap); the transition is kept only for the
    gentle follow when the page scrolls/resizes mid-step. */
-#tour-root.no-anim .tour-ring, #tour-root.no-anim .tour-bubble { transition: none; }
+.tour-root.no-anim .tour-ring, .tour-root.no-anim .tour-bubble { transition: none; }
 /* Full-screen click-eater: transparent under a spotlight (the ring's own
    box-shadow does the dimming), a visible dim for a no-target modal step. */
 .tour-blocker { position: absolute; inset: 0; pointer-events: auto; background: transparent; transition: opacity 0.3s ease; }
@@ -17,9 +17,9 @@
    (js/tour.js REVEAL_MS) then faded in, so the scene the step set up reads
    before the overlay lands on it. They stay positioned underneath (just
    transparent), so the fade-in needs no reflow. */
-#tour-root.pre-reveal .tour-ring,
-#tour-root.pre-reveal .tour-blocker,
-#tour-root.pre-reveal .tour-veil { opacity: 0; }
+.tour-root.pre-reveal .tour-ring,
+.tour-root.pre-reveal .tour-blocker,
+.tour-root.pre-reveal .tour-veil { opacity: 0; }
 /* The spotlight cut-out: a transparent rounded rect whose huge box-shadow
    dims everything around it, ringed in accent so the target reads clearly. */
 .tour-ring {
@@ -178,3 +178,4 @@
   cursor: pointer;
 }
 .about-tour-btn:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
+.crs-tour-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

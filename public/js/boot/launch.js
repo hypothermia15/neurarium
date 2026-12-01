@@ -5,6 +5,7 @@ import { animSettings } from "../anim-settings.js";
 import { applyExplode } from "../scene/explode.js";
 import { createIntroAnimation } from "../scene/intro.js";
 import { createViewerTour } from "./tour-steps.js";
+import { createCrsTours } from "./crs-tours.js";
 import { AUTOMATED_VIEW, HAS_EXPLODE, TOUR_FORCED } from "./query.js";
 import { showDevNotice } from "../dev-notice.js";
 
@@ -18,7 +19,7 @@ import { showDevNotice } from "../dev-notice.js";
  */
 export function launchScene({
   aboutModal, arrowRetrim, arrows, autoSpread, camera, changelog, controls, data, focus,
-  focusDrug, focusProjectionGroup, focusTarget, legendModal, loading, meshById, meshes,
+  focusCircuit, focusDrug, focusProjectionGroup, focusTarget, legendModal, loading, meshById, meshes,
   NODES_TAB_KEY, selection, selectStructure, setNo3d, showNodeBrowser, sourcingModal, tabs,
   toolbar,
 }) {
@@ -29,6 +30,9 @@ export function launchScene({
     focusProjectionGroup, focusTarget, legendModal, meshById, meshes, NODES_TAB_KEY,
     selection, selectStructure, setNo3d, showNodeBrowser, sourcingModal, tabs, toolbar,
   });
+  const crsTours = createCrsTours({
+    data, focus, focusCircuit, focusDrug, focusTarget, selection, tabs,
+  });
   // Auto-start only on a genuinely fresh view: not a screenshot / deep-link mode,
   // and nothing already focused (a hash deep link, or a click during the intro).
   const tourEligible = () =>
@@ -36,8 +40,16 @@ export function launchScene({
   // Replay from the About popup (close it first so the tour isn't behind it).
   tourEl("about-tour")?.addEventListener("click", () => {
     aboutModal.close();
+    crsTours.stopAll();
     tour.start();
   });
+  for (const id of ["adhd", "ap", "ssri", "cstc"]) {
+    tourEl(`crs-tour-${id}`)?.addEventListener("click", () => {
+      aboutModal.close();
+      if (tour.active) tour.stop("cancelled");
+      crsTours.start(id);
+    });
+  }
   // Auto-start waits for the assemble intro to settle, and declines to stack on an
   // open popup (Sources, or the "What's new" notes that now open at launch): the
   // Sources one no longer opens on launch, but a visitor could open it manually

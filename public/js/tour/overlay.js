@@ -14,7 +14,8 @@ import { MARGIN, clamp, resolveTargets } from "./layout.js";
 export function buildOverlay(st, labels, on) {
   if (st.root) return;
   const root = document.createElement("div");
-  root.id = "tour-root";
+  if (!document.getElementById("tour-root")) root.id = "tour-root";
+  root.className = "tour-root";
   root.setAttribute("aria-hidden", "true");
 
   const blocker = document.createElement("div");

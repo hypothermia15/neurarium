@@ -249,7 +249,7 @@ async function main() {
 
   const { intro } = launchScene({
     aboutModal, arrowRetrim, arrows, autoSpread, camera, changelog, controls, data, focus,
-    focusDrug, focusProjectionGroup, focusTarget, legendModal, loading, meshById, meshes,
+    focusCircuit, focusDrug, focusProjectionGroup, focusTarget, legendModal, loading, meshById, meshes,
     NODES_TAB_KEY, selection, selectStructure, setNo3d: (...a) => setNo3d(...a),
     showNodeBrowser, sourcingModal, tabs, toolbar,
   });

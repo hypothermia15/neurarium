@@ -95,6 +95,35 @@ test("tr data loader translates anatomy, labels and bilingual search names", asy
     assert.equal(other("Hippocampus"), "Hipokampus");
     assert.equal(other("Metilfenidat (D,L)"), "Methylphenidate (D,L)");
     assert.equal(other("Methylphenidate (D,L)"), "Metilfenidat (D,L)");
+
+    const { PSIKOFARMA_SLUGS, psikofarmarehberUrl } = await import(new URL("js/panel/psikofarmarehber.js", PUBLIC));
+    const drugIds = new Set(data.drugs.map((d) => d.id));
+    for (const [id, slug] of Object.entries(PSIKOFARMA_SLUGS)) {
+      assert.ok(drugIds.has(id), `psikofarmarehber slug maps unknown drug id: ${id}`);
+      assert.ok(slug && !slug.includes("/"), `invalid slug for ${id}: ${slug}`);
+    }
+    assert.equal(
+      psikofarmarehberUrl("methylphenidate_dl"),
+      "https://miracbarisusta.com/psikofarmakoloji-rehberi/#/ilac/metilfenidat",
+    );
+    assert.equal(psikofarmarehberUrl("nonexistent_drug"), null);
+
+    const { CRS_TOUR_DEFS } = await import(new URL("js/boot/crs-tours.js", PUBLIC));
+    const targetIds = new Set(data.targets.map((tgt) => tgt.id));
+    const circuitIds = new Set(data.circuits.map((c) => c.id));
+    const { en, fr, tr } = globalThis.__I18N_MESSAGES__;
+    for (const [tourId, steps] of Object.entries(CRS_TOUR_DEFS)) {
+      assert.ok(steps.length >= 3, `CRS tour ${tourId} too short`);
+      for (const spec of steps) {
+        if (spec.kind === "drug") assert.ok(drugIds.has(spec.id), `missing tour drug: ${spec.id}`);
+        if (spec.kind === "target") assert.ok(targetIds.has(spec.id), `missing tour target: ${spec.id}`);
+        if (spec.kind === "circuit") assert.ok(circuitIds.has(spec.id), `missing tour circuit: ${spec.id}`);
+        for (const [langName, table] of [["en", en], ["fr", fr], ["tr", tr]]) {
+          assert.ok(`${spec.key}.title` in table, `missing ${spec.key}.title in ${langName}`);
+          assert.ok(`${spec.key}.body` in table, `missing ${spec.key}.body in ${langName}`);
+        }
+      }
+    }
   } finally {
     console.error = origErr;
   }

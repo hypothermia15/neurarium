@@ -11,6 +11,7 @@ import { activeMetabolitesSubsection } from "../active-metabolites.js";
 import { variantsForDrug } from "../../receptor-variants.js";
 import { toneWeightOf } from "../../data.js";
 import { loadFlag, saveFlag } from "../../prefs.js";
+import { psikofarmarehberUrl } from "../psikofarmarehber.js";
 
 const { t } = window.__I18N__;
 
@@ -176,6 +177,10 @@ export function showDrug(P, drug, opts = {}) {
         "https://www.vidal.fr/recherche/substances.html?query="
           + encodeURIComponent(drug.name.toLowerCase()),
         "info.vidalTitle");
+    }
+    if (window.__I18N__.lang === "tr") {
+      const pfrUrl = psikofarmarehberUrl(drug.id);
+      if (pfrUrl) addLookup("info.psikofarmarehber", pfrUrl, "info.psikofarmarehberTitle");
     }
   }
 
