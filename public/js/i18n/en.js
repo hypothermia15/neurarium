@@ -700,6 +700,8 @@ window.__I18N_MESSAGES__.en = {
   "drugmap.preset.maois": "MAOIs: MAO-A vs MAO-B",
   "drugmap.preset.opioids": "Opioids: mu, kappa, delta",
   "drugmap.preset.stimulants": "Stimulants: DAT vs NET",
+  "drugmap.preset.adhd_all": "ADHD drugs: DAT, NET & α2A",
+  "drugmap.preset.ssri_snri": "SSRIs & SNRIs: SERT, NET & 5-HT",
   "drugmap.sec.input": "Inputs",
   "drugmap.sec.color": "Color by",
   "drugmap.sec.filter": "Filter points by",

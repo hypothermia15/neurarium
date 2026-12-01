@@ -71,8 +71,8 @@ test("the opening preset exists and places at least 3 drugs on their sleep effec
   assert.ok(placed.size >= 3, `${p.id}: ${placed.size} drug(s) placed`);
 });
 
-test("every preset has an English and a French name", () => {
-  for (const lang of ["en", "fr"]) {
+test("every preset has English, French and Turkish names", () => {
+  for (const lang of ["en", "fr", "tr"]) {
     const src = readFileSync(new URL(`js/i18n/${lang}.js`, root), "utf8");
     for (const p of PRESETS) assert.ok(src.includes(`"drugmap.preset.${p.id}":`), `${lang}: ${p.id}`);
   }

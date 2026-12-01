@@ -4,7 +4,7 @@
 
 # neurarium
 
-*Read this in [French / en français](README.fr.md).*
+*Read this in [Türkçe](README.tr.md) ([uyarlama notları](UYARLAMA.md)) or [French / en français](README.fr.md).*
 
 neurarium is my modest attempt at a **3D brain encyclopedia** where every fact is
 backed by a reputable source (a reference medical textbook, an online pharmacology

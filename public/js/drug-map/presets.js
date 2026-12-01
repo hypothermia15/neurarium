@@ -54,6 +54,10 @@ export const PRESETS = [
   { id: "opioids", view: { cats: ["opioid"], only: ["mu", "kappa", "delta"] } },
   // Stimulants by dopamine against noradrenaline reuptake.
   { id: "stimulants", view: { cats: ["stimulant"], only: ["dat", "net"] } },
+  // Child & adolescent psychiatry ADHD spectrum: stimulants and non-stimulants across DAT, NET and alpha2A.
+  { id: "adhd_all", view: { cats: ["stimulant", "adhd_nonstimulant"], only: ["dat", "net", "alpha2a"], color: "nbn" } },
+  // SSRIs and SNRIs across their core monoamine and serotonin receptor differences.
+  { id: "ssri_snri", view: { cats: ["ssri", "snri"], only: ["sert", "net", "dat", "5ht1a", "5ht2c"], color: "nbn" } },
 ];
 
 /** The preset the map opens on when the link names no view of its own (drugs-map-main.js). */

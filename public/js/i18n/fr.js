@@ -698,6 +698,8 @@ window.__I18N_MESSAGES__.fr = {
   "drugmap.preset.maois": "IMAO : MAO-A contre MAO-B",
   "drugmap.preset.opioids": "Opioïdes : mu, kappa, delta",
   "drugmap.preset.stimulants": "Psychostimulants : DAT contre NET",
+  "drugmap.preset.adhd_all": "TDAH : DAT, NET et α2A",
+  "drugmap.preset.ssri_snri": "ISRS et IRSN : SERT, NET et 5-HT",
   "drugmap.sec.input": "Entrées",
   "drugmap.sec.color": "Colorer par",
   "drugmap.sec.filter": "Filtrer les points par",

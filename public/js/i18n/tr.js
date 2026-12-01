@@ -700,6 +700,8 @@ window.__I18N_MESSAGES__.tr = {
   "drugmap.preset.maois": "MAOI'ler: MAO-A vs MAO-B",
   "drugmap.preset.opioids": "Opioidler: mü, kappa, delta",
   "drugmap.preset.stimulants": "Uyarıcılar: DAT vs NET",
+  "drugmap.preset.adhd_all": "DEHB ilaçları: DAT, NET ve α2A",
+  "drugmap.preset.ssri_snri": "SSRI ve SNRI'lar: SERT, NET ve 5-HT",
   "drugmap.sec.input": "Girdiler",
   "drugmap.sec.color": "Renklendirme",
   "drugmap.sec.filter": "Noktaları süz",
