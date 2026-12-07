@@ -104,7 +104,7 @@ test("tr data loader translates anatomy, labels and bilingual search names", asy
     }
     assert.equal(
       psikofarmarehberUrl("methylphenidate_dl"),
-      "https://miracbarisusta.com/psikofarmakoloji-rehberi/#/ilac/metilfenidat",
+      "https://hypothermia15.github.io/psikofarmarehber/#/ilac/metilfenidat",
     );
     assert.equal(psikofarmarehberUrl("nonexistent_drug"), null);
 

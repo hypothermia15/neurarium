@@ -24,7 +24,7 @@
 - [`public/data/search_names.tr.json`](public/data/search_names.tr.json) ile 423 terimlik iki dilli (TR↔EN) arama dizini oluşturuldu; arama kutusu hem Türkçe hem İngilizce terimleri ve Türkçe yazımlı ilaç adlarını tanır.
 
 ### 3. Psikofarmakoloji Rehberi Bağlantıları
-- [`public/js/panel/psikofarmarehber.js`](public/js/panel/psikofarmarehber.js) ile 63 doğrulanmış ilaç kimliği [Psikofarmakoloji Rehberi](https://miracbarisusta.com/psikofarmakoloji-rehberi/) üzerindeki ilgili ilaç sayfasına (`#/ilac/<slug>`) eşlendi.
+- [`public/js/panel/psikofarmarehber.js`](public/js/panel/psikofarmarehber.js) ile 63 doğrulanmış ilaç kimliği [Psikofarmakoloji Rehberi](https://hypothermia15.github.io/psikofarmarehber/) üzerindeki ilgili ilaç sayfasına (`#/ilac/<slug>`) eşlendi.
 - [`public/js/panel/views/drug.js`](public/js/panel/views/drug.js) Türkçe görünümde ilaç bilgi paneline **ÇRS Rehberi ↗** bağlantısı ekler.
 
 ### 4. ÇRS Asistan Eğitimi Turları
@@ -43,3 +43,6 @@
 ### 6. GitHub Pages Yayını ve Testler
 - [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) iş akışı ile her `main` güncellemesinde `tools/render_api.py` çalıştırılarak `derived/effects.json` üretilir ve `public/` içeriği GitHub Pages'e yayımlanır.
 - İlgili doğrulama testleri ([`tools/tests/test_i18n.py`](tools/tests/test_i18n.py), [`tools/tests/i18n_html.test.mjs`](tools/tests/i18n_html.test.mjs), [`tools/tests/tour_anchors.test.mjs`](tools/tests/tour_anchors.test.mjs), [`tools/tests/drug_map_presets.test.mjs`](tools/tests/drug_map_presets.test.mjs)) Türkçe dil ve eklentileri kapsayacak şekilde güncellendi.
+
+### 7. 7 Aralık 2026 Güncellemesi
+- `CITATION.cff`, 3B sahneyi kapatmayan sağ üst `← Rehberler` gezinme hapı ve açılır *"Bu ne · Kimin için · Nasıl kullanılır · Sınırlar"* pusulası eklendi; 63 ilacın Psikofarmakoloji Rehberi çapraz bağlantıları canlı GitHub Pages adresine (`https://hypothermia15.github.io/psikofarmarehber/#/ilac/`) yönlendirildi.

@@ -26,7 +26,7 @@
 Bu çatal depo, Doç. Dr. Miraç Barış Usta (OMÜ Tıp Fakültesi ÇRS AD) tarafından Türkçe ve asistan eğitimi odaklı olarak uyarlanmıştır:
 
 - **Tam Türkçe arayüz ve veri katmanı:** Arayüz dizgileri, 946 veri kaydı ve 423 terimlik iki dilli (TR/EN) arama dizini; `TR / EN / FR` anlık dil geçişi.
-- **Psikofarmakoloji Rehberi entegrasyonu:** 63 ilaç için panelden doğrudan [miracbarisusta.com/psikofarmakoloji-rehberi](https://miracbarisusta.com/psikofarmakoloji-rehberi/) üzerindeki ilgili klinik ilaca derin bağlantı.
+- **Psikofarmakoloji Rehberi entegrasyonu:** 63 ilaç için panelden doğrudan [hypothermia15.github.io/psikofarmarehber](https://hypothermia15.github.io/psikofarmarehber/) üzerindeki ilgili klinik ilaca derin bağlantı.
 - **4 ÇRS Asistan Eğitimi Turu:** *Hakkında → ÇRS Asistan Eğitimi Turları* menüsünden başlatılan etkileşimli turlar (*DEHB ve prefrontal tonus*, *Antipsikotikler: D2 ve yan etkiler*, *SSRI'lar ve serotonerjik profil*, *CSTC halkaları ve tik bağlamı*).
 - **ÇRS DrugsMap hazır görünümleri:** *DEHB ilaçları: DAT, NET ve α2A* ile *SSRI ve SNRI'lar: SERT, NET ve 5-HT*.
 

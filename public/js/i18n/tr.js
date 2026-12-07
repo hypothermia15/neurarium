@@ -1009,7 +1009,7 @@ window.__I18N_MESSAGES__.tr = {
   "loading.enter": "Keşfetmeye başla",
   "common.byline":
     'geliştiren: <a href="https://olicorne.org/en" target="_blank" ' +
-    'rel="noopener noreferrer">Olivier Cornelis</a> · Türkçe uyarlama: <a href="https://miracbarisusta.com" target="_blank" rel="noopener noreferrer">Doç. Dr. M. B. Usta</a>',
+    'rel="noopener noreferrer">Olivier Cornelis</a> · Türkçe uyarlama: <a href="https://github.com/hypothermia15#rehberler" target="_blank" rel="noopener noreferrer">Doç. Dr. M. B. Usta</a>',
 
   "about.p1":
     "neurarium geliştirilmekte olan etkileşimli bir 3B beyin haritasıdır. " +
@@ -1025,7 +1025,7 @@ window.__I18N_MESSAGES__.tr = {
     'Özgün proje: <a href="https://olicorne.org/" target="_blank" ' +
     'rel="noopener noreferrer">Olivier Cornelis</a> (geliştirici ve psikiyatrist) ' +
     've <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude</a>. ' +
-    'Türkçe uyarlama: <a href="https://miracbarisusta.com" target="_blank" rel="noopener noreferrer">Doç. Dr. Miraç Barış Usta</a>.',
+    'Türkçe uyarlama: <a href="https://github.com/hypothermia15#rehberler" target="_blank" rel="noopener noreferrer">Doç. Dr. Miraç Barış Usta</a>.',
   "about.p3":
     "Altyapısı yalın bir statik sitedir: derleme adımı olmadan saf JavaScript modülleri " +
     've <a href="https://threejs.org/" target="_blank" ' +

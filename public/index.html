@@ -165,11 +165,80 @@
     <link rel="stylesheet" href="css/panel-drug.css" />
     <link rel="stylesheet" href="css/loading.css" />
     <link rel="stylesheet" href="css/banners.css" />
+    <style>
+      .crs-nav-bar {
+        position: fixed;
+        top: 10px;
+        right: 12px;
+        z-index: 45;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        font: 600 12.5px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .crs-nav-pill,
+      .crs-pusula summary {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(18, 20, 32, 0.86);
+        color: #ece9f8;
+        border: 1px solid rgba(180, 139, 255, 0.35);
+        backdrop-filter: blur(8px);
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+        list-style: none;
+        white-space: nowrap;
+      }
+      .crs-pusula summary::-webkit-details-marker { display: none; }
+      .crs-nav-pill:hover,
+      .crs-pusula summary:hover {
+        border-color: #b48bff;
+        color: #fff;
+      }
+      .crs-pusula { position: relative; }
+      .crs-pusula-kart {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 6px);
+        width: min(340px, calc(100vw - 24px));
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(16, 18, 30, 0.96);
+        border: 1px solid rgba(180, 139, 255, 0.4);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        color: #dedaf0;
+        font-weight: 400;
+        font-size: 12.5px;
+        line-height: 1.48;
+      }
+      .crs-pusula-kart p { margin: 0 0 7px; }
+      .crs-pusula-kart p:last-child { margin-bottom: 0; color: #f5c98b; font-size: 12px; }
+      .crs-pusula-kart b { color: #cdb4ff; }
+      @media (max-width: 640px) {
+        .crs-nav-pill, .crs-pusula summary { min-height: 42px; padding: 7px 12px; }
+      }
+    </style>
     <meta name="robots" content="index, follow, noai, noimageai">
   <meta name="tdm-reservation" content="1">
 </head>
 
   <body>
+    <nav class="crs-nav-bar" aria-label="ÇRS ekosistem gezinmesi">
+      <a class="crs-nav-pill" href="https://github.com/hypothermia15#rehberler" title="Tüm ÇRS rehberlerine dön">← Rehberler</a>
+      <details class="crs-pusula">
+        <summary title="Kullanım amacı ve sınırlar">? Bu ne · Sınırlar</summary>
+        <div class="crs-pusula-kart">
+          <p><b>Bu ne?</b> Beyin yapılarını, nöral devreleri, reseptörleri ve 80+ psikiyatrik ilacın bağlanma profillerini gösteren etkileşimli 3B atlas (Olivier Cornelis, Türkçe uyarlama).</p>
+          <p><b>Kimin için?</b> Psikiyatri ve ÇRS uzmanları, asistanlar, tıp öğrencileri ve sinirbilim araştırmacıları.</p>
+          <p><b>Nasıl kullanılır?</b> Sol alttaki panelden bölge/devre/ilaç seçin veya arama düğmesini kullanın; 4 rehberli ÇRS turu <em>Hakkında</em> penceresindedir.</p>
+          <p><b>Sınır:</b> Eğitim ve keşif amaçlıdır; otomatik derlenen reseptör/ilaç verileri klinik reçete veya tanı kılavuzu yerine geçmez. Kişisel veri kaydedilmez.</p>
+        </div>
+      </details>
+    </nav>
     <canvas id="scene"></canvas>
 
     <!-- Crawlable / no-JS fallback: the app is a JS-built WebGL canvas, so without

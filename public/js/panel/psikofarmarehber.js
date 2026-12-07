@@ -1,8 +1,8 @@
-// ÇRS Psikofarmakoloji Rehberi (miracbarisusta.com/psikofarmakoloji-rehberi)
+// ÇRS Psikofarmakoloji Rehberi (hypothermia15.github.io/psikofarmarehber)
 // çapraz bağlantıları: Türkçede eşleşen etken maddelerin ayrıntı panelinde
 // başlangıç, titrasyon, izlem ve onay yaşları sayfasına doğrudan bağlantı açar.
 
-export const PSIKOFARMA_BASE = "https://miracbarisusta.com/psikofarmakoloji-rehberi/#/ilac/";
+export const PSIKOFARMA_BASE = "https://hypothermia15.github.io/psikofarmarehber/#/ilac/";
 
 /** @type {Record<string, string>} */
 export const PSIKOFARMA_SLUGS = {
