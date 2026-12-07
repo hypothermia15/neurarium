@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "neurarium: 3B Beyin Anatomisi, Devreler ve Psikofarmakoloji Haritası (Türkçe ÇRS Uyarlaması)"
+message: "Bu eğitim kaynağını ders, seminer veya akademik çalışmalarda kullanırsanız lütfen özgün eseri ve Türkçe uyarlamayı aşağıdaki bilgilerle kaynak gösteriniz."
+type: software
+authors:
+  - given-names: "Miraç Barış"
+    family-names: "Usta"
+    orcid: "https://orcid.org/0000-0002-1573-3165"
+    affiliation: "Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
+  - given-names: "Olivier"
+    family-names: "Cornelis"
+repository-code: "https://github.com/hypothermia15/neurarium"
+url: "https://hypothermia15.github.io/neurarium/"
+license: AGPL-3.0-only
+version: "2.0.0"
+date-released: "2026-12-07"
+keywords:
+  - neuroanatomy
+  - 3d-brain
+  - neural-circuits
+  - psychopharmacology
+  - child-and-adolescent-psychiatry
