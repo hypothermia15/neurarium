@@ -28,7 +28,7 @@
  *
  * Bump CACHE when the caching logic itself changes; activate() prunes older caches.
  */
-const CACHE = "neurarium-v14";
+const CACHE = "neurarium-v15";
 
 // Minimal app shell precached on install so a first offline launch has a page +
 // icons even before anything else was visited. The stylesheets ride with it, since a
@@ -37,6 +37,7 @@ const CACHE = "neurarium-v14";
 const SHELL = [
   ".",
   "index.html",
+  "kapak-levha.jpg",
   // The second page (the drugs map) and its own sheet; the rest of what it loads is
   // shared with the viewer. `drugs-map` (no extension) is its installed app's
   // start_url, a separate cache key, so a first offline launch still finds it.

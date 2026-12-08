@@ -46,3 +46,6 @@
 
 ### 7. 7 Aralık 2026 Güncellemesi
 - `CITATION.cff`, 3B sahneyi kapatmayan sağ üst `← Rehberler` gezinme hapı ve açılır *"Bu ne · Kimin için · Nasıl kullanılır · Sınırlar"* pusulası eklendi; 63 ilacın Psikofarmakoloji Rehberi çapraz bağlantıları canlı GitHub Pages adresine (`https://hypothermia15.github.io/psikofarmarehber/#/ilac/`) yönlendirildi.
+
+### 8. 8 Aralık 2026 Görsel Güncellemesi
+- Uyarlayanın açılır yönlendirme pusulasına (`public/kapak-levha.jpg`) ve sosyal paylaşım kartına (`public/og-image.png`) ÇRS dijital kütüphanesiyle ortak görsel dilde botanik-bilimsel editoryal kapak levhası eklendi; özgün 3B sahne ve veri setlerine dokunulmadı.
