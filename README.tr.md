@@ -4,6 +4,8 @@
 
 # neurarium (Türkçe ve ÇRS Uyarlaması)
 
+[![neurarium 3B Beyin ve Psikofarmakoloji Atlası](public/og-image.png)](https://hypothermia15.github.io/neurarium/?lang=tr)
+
 *İngilizce özgün sürüm: [README.md](README.md) · Fransızca: [README.fr.md](README.fr.md) · Değişiklik günlüğü: [UYARLAMA.md](UYARLAMA.md)*
 
 **neurarium**, her bilginin kaynak düzeyiyle birlikte gösterildiği etkileşimli bir **3B beyin anatomisi, nöral yolak ve psikofarmakoloji atlasıdır**. Normalde ayrı atlaslarda, yolak şemalarında, reseptör tablolarında ve ilaç monografilerinde dağınık duran bilgileri tek bir 3B beyin modeli üzerinde birleştirir.
