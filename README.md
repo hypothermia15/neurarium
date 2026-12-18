@@ -1,5 +1,5 @@
 > [!TIP]
-> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/neurarium/) · **Tüm 27 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler)
+> **Canlı Uygulama (GitHub Pages):** [**Rehberi Doğrudan Aç →**](https://hypothermia15.github.io/neurarium/) · **Tüm 30 Rehber:** [GitHub Ana Sayfa](https://github.com/hypothermia15#rehberler)
 
 <p align="center">
   <img src="docs/images/neurarium-icon.svg" alt="neurarium logo" width="120" height="120">

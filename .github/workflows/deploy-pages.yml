@@ -30,6 +30,7 @@ jobs:
         run: |
           cp -a public _site
           python tools/render_api.py --public public --effects-out _site/derived/effects.json
+          cp -f LICENSE CITATION.cff _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
