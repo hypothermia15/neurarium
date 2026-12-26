@@ -1,0 +1,12 @@
+# DOI denetiminde bilerek haric tutulan kayitlar (satir basina bir DOI).
+#
+# Asagidaki iki DOI tools/generated_cache/page_links.json icindeki uretilmis
+# PMID -> DOI onbelleginden gelir (ust projenin veri hatti ciktisi; elle
+# yazilmis icerik degildir). doi.org ve Crossref'te kayitli degiller (404);
+# onbellek verisine dokunulmadi.
+
+# PMID 14501253 icin onbellekteki DOI
+10.1097/01.fbp.0000089141.24369.07
+
+# PMID 38590690 icin onbellekteki DOI
+10.22092/ari.2023.78.5.1594
